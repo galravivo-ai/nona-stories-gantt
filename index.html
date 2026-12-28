@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גאנט סטוריז נונה</title>
+<style>
+  :root{
+    --green:#1d7a3a; --green-dark:#145c2b; --bg:#f6f4ee; --card:#ffffff;
+    --ink:#1c1c1c; --muted:#6b6b6b; --line:#e5e0d5; --chip:#eef6f0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--green);color:#fff;padding:28px 20px 22px}
+  header .wrap, main{max-width:860px;margin:0 auto}
+  .brand{letter-spacing:3px;font-size:13px;opacity:.85;margin:0 0 8px}
+  h1{margin:0 0 10px;font-size:26px;line-height:1.35}
+  header p{margin:0;font-size:15px;line-height:1.6;opacity:.95}
+  nav{position:sticky;top:0;background:var(--green-dark);padding:10px 20px;z-index:5}
+  nav .wrap{max-width:860px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{color:#fff;text-decoration:none;font-size:13px;background:rgba(255,255,255,.14);
+        padding:6px 10px;border-radius:20px;white-space:nowrap}
+  nav a:hover{background:rgba(255,255,255,.3)}
+  main{padding:22px 16px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .badge{background:var(--chip);color:var(--green-dark);font-size:13px;font-weight:600;
+         padding:4px 10px;border-radius:20px}
+  .badge.type{background:var(--green);color:#fff}
+  .badge.ready{background:#fff3cd;color:#7a5b00}
+  .card h2{margin:0 0 12px;font-size:21px}
+  .sec{margin:10px 0}
+  .sec h3{margin:0 0 5px;font-size:14px;color:var(--green-dark)}
+  .sec ul{margin:0;padding-inline-start:20px;line-height:1.7;font-size:15px}
+  .sec p{margin:0;line-height:1.7;font-size:15px}
+  .copybox{background:#faf8f2;border:1px dashed var(--line);border-radius:10px;
+           padding:12px;font-size:15px;line-height:1.7}
+  .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  button{cursor:pointer;border:1px solid var(--green);background:#fff;color:var(--green-dark);
+         font-size:14px;padding:7px 14px;border-radius:20px;font-family:inherit}
+  button:hover{background:var(--chip)}
+  button.on{background:var(--green);color:#fff}
+  button.change.on{background:#b3261e;border-color:#b3261e}
+  h2.section{font-size:20px;margin:28px 0 14px;color:var(--green-dark)}
+  footer{max-width:860px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="brand">NONA · CONTENT PLAN</p>
+    <h1>נונה - רילס כל עשרה ימים, סטורי כל שבוע, מופלטה אחת.</h1>
+    <p>גאנט תוכן לנונה מ-28.12 עד 28.1: ארבעה רילסים, אחד כל עשרה ימים, וחמישה סטוריז חדשים, אחד בכל יום חמישי.</p>
+  </div>
+</header>
+<nav>
+  <div class="wrap">
+    <a href="#item-1">28.12 רילס ההמלצות של איציק</a>
+    <a href="#item-2">31.12 סטורי 72 שעות של בצק</a>
+    <a href="#item-3">7.1 רילס הסאונד של נונה</a>
+    <a href="#item-4">7.1 סטורי פטריות. חלמון. גבינה.</a>
+    <a href="#item-5">14.1 סטורי בוקר טוב, מחנה יהודה</a>
+    <a href="#item-6">17.1 רילס שאלו את איציק</a>
+    <a href="#item-7">21.1 סטורי מי בא איתכם</a>
+    <a href="#item-8">27.1 רילס יום בשוק</a>
+    <a href="#item-9">28.1 סטורי רגע לפני הביס</a>
+  </div>
+</nav>
+<main id="cards"></main>
+<footer>גאנט תוכן לנונה · שוק מחנה יהודה, ירושלים · כשר למהדרין</footer>
+
+<script>
+const items = [
+ {id:1, date:"28.12", day:"שני", type:"רילס", dur:"34 שניות", title:"מה איציק מזמין?",
+  see:["איציק פונה למי שמגיע פעם ראשונה לנונה","שלוש המנות שלא מפספסים: הגענו למחנה יהודה, מימונה, והטרפש שלנו","ביס, ומסך ירוק עם הלוגו"],
+  src:"הקובץ Nona_ITZIK_PICKS, כמו שהוא.",
+  copyLabel:"קופי לפוסט",
+  copy:"פעם ראשונה בנונה? איציק מסדר לכם את ההזמנה: שלוש מנות שלא מפספסים. איזו מהן שלכם? שוק מחנה יהודה, ירושלים. כשר למהדרין."},
+ {id:2, date:"31.12", day:"חמישי", type:"סטורי", dur:"סרטון 8 שניות", title:"72 שעות של בצק",
+  see:["פתיחת הבצק ביד, מערוך, ערימת העלים והבצק על הסיר","שלושה כיתובים, אחד לכל שוט: \"72 שעות.\" \"שבעה קמחים.\" \"בצק אחד.\"","מעבר רך למסך הירוק עם הלוגו"],
+  src:"נערך מצילומי ההכנה של הסאונד של נונה, שוטים שלא הופיעו בסטוריז קודמים, עם הסאונד המקורי.",
+  copyLabel:"כיתוב על המסך",
+  copy:"72 שעות. שבעה קמחים. בצק אחד."},
+ {id:3, date:"7.1", day:"חמישי", type:"רילס", dur:"26 שניות", title:"ככה נשמעת מופלטה",
+  see:["הכנת מופלטה מקרוב, רק עם הסאונד של המחבת","פטריות, חלמון, גבינה, קיפול","ביס עם גבינה נמתחת, ומסך ירוק עם הלוגו"],
+  src:"הקובץ Nona_THE_SOUND_OF_NONA, הגרסה עם הטקסט.",
+  copyLabel:"קופי לפוסט",
+  copy:"תגבירו ווליום. ככה נשמעת מופלטה. שוק מחנה יהודה, ירושלים. כשר למהדרין."},
+ {id:4, date:"7.1", day:"חמישי", type:"סטורי", dur:"סרטון 7 שניות + סטיקר סקר", title:"פטריות. חלמון. גבינה.",
+  see:["פטריות מהמחבת אל המופלטה, כיתוב: \"פטריות.\"","חלמון נכנס, כיתוב: \"חלמון.\"","גבינה מגוררת מעל, כיתוב: \"גבינה.\"","המופלטה נסגרת, כיתוב: \"השילוב המושלם.\"","מעבר רך למסך הירוק עם הלוגו"],
+  sticker:"סקר: עם חלמון / בלי. להניח על השוט האחרון, מתחת לכיתוב.",
+  src:"נערך מצילומי ההכנה של הסאונד של נונה, עם הסאונד המקורי.",
+  copyLabel:"כיתוב על המסך",
+  copy:"פטריות. חלמון. גבינה. השילוב המושלם."},
+ {id:5, date:"14.1", day:"חמישי", type:"סטורי", dur:"סרטון 9 שניות", title:"בוקר טוב, מחנה יהודה",
+  see:["השוק: המעבר המקורה והרחוב שבחוץ","כיתוב: \"בוקר טוב, מחנה יהודה.\"","הליכה אל הדוכן של נונה, כיתוב: \"כל הדרכים מובילות לנונה.\"","מעבר רך למסך הירוק עם הלוגו"],
+  sticker:"מיקום: שוק מחנה יהודה",
+  src:"נערך מצילומי השוק של הגעתם לנונה, הגרסה בלי הטקסט.",
+  copyLabel:"כיתוב על המסך",
+  copy:"בוקר טוב, מחנה יהודה. כל הדרכים מובילות לנונה."},
+ {id:6, date:"17.1", day:"ראשון", type:"רילס", dur:"65 שניות", title:"שאלו את איציק",
+  see:["שאלות של לקוחות ואיציק עונה","פותח ב\"מופלטה מלוחה? זה לא אמור להיות עם דבש?\"","שבעה קמחים, בצק של 72 שעות, מתיחה וקיפולים"],
+  src:"הקובץ Nona_Q&A, כמו שהוא.",
+  copyLabel:"קופי לפוסט",
+  copy:"מופלטה מלוחה? זה לא אמור להיות עם דבש? שאלתם, איציק עונה. יש לכם עוד שאלה? כתבו בתגובות. שוק מחנה יהודה, ירושלים. כשר למהדרין."},
+ {id:7, date:"21.1", day:"חמישי", type:"סטורי", dur:"סרטון 7 שניות", title:"מופלטה לא אוכלים לבד",
+  see:["הצוות מאחורי הדלפק","מופלטה מוגשת מעל הדלפק, כיתוב: \"מופלטה לא אוכלים לבד.\"","לקוחה מחייכת עם המופלטה ביד, כיתוב: \"תייגו את מי שבא איתכם.\"","מעבר רך למסך הירוק עם הלוגו"],
+  sticker:"אזכור (@) של חבר או חברה",
+  src:"נערך מצילומי מאחורי הדלפק.",
+  copyLabel:"כיתוב על המסך",
+  copy:"מופלטה לא אוכלים לבד. תייגו את מי שבא איתכם."},
+ {id:8, date:"27.1", day:"רביעי", type:"רילס", dur:"20 שניות", title:"הגעתם לנונה",
+  see:["מגיעים לדוכן מנקודת המבט של הלקוח","בוחרים בתפריט ורואים את ההכנה","מקבלים את המופלטה ליד, ומסך ירוק עם הלוגו"],
+  src:"הקובץ Nona_POV, הגרסה עם הטקסט.",
+  copyLabel:"קופי לפוסט",
+  copy:"ככה זה נראה כשמגיעים לנונה. תייגו את מי שבא איתכם. שוק מחנה יהודה, ירושלים. כשר למהדרין."},
+ {id:9, date:"28.1", day:"חמישי", type:"סטורי", dur:"סרטון 7 שניות", title:"רגע לפני הביס",
+  see:["קיפול המופלטה על המחבת, כיתוב: \"רגע לפני הביס.\"","המופלטה באריזה","איציק נוגס והגבינה נמתחת, כיתוב למטה: \"זהו. ביס.\"","מעבר רך למסך הירוק עם הלוגו"],
+  sticker:"סליידר 😍 על הביס, בסוף הסרטון",
+  src:"נערך מצילומי הסיום של הסאונד של נונה, עם הסאונד המקורי.",
+  copyLabel:"כיתוב על המסך",
+  copy:"רגע לפני הביס. זהו. ביס."}
+];
+const queue = [
+ {id:10, date:"7.2", day:"ראשון", type:"רילס", dur:"20 שניות", title:"מאחורי הדלפק",
+  see:["הצצה לעבודה של הצוות מאחורי הדלפק","ההכנה מקרוב, ומסך ירוק עם הלוגו"],
+  src:"הקובץ Nona_BEHIND_THE_COUNTER, כמו שהוא.",
+  copyLabel:"קופי לפוסט",
+  copy:"מה קורה מאחורי הדלפק של נונה. שוק מחנה יהודה, ירושלים. כשר למהדרין."},
+ {id:11, date:"17.2", day:"רביעי", type:"רילס", dur:"54 שניות", title:"בוקר במחנה יהודה",
+  see:["איציק מספר על הבוקר בשוק, מ-05:00","התריסים עולים, הסחורה מגיעה, השוק מתארגן","\"ופתאום אני מרים את הראש, כבר 12:00 בצהריים\""],
+  src:"הקובץ Nona_ITZIK, כמו שהוא.",
+  copyLabel:"קופי לפוסט",
+  copy:"בוקר במחנה יהודה. מ-05:00 בבוקר ועד החפלה של הצהריים. שוק מחנה יהודה, ירושלים. כשר למהדרין."}
+];
+function card(it){
+  const el=document.createElement("article");
+  el.className="card"; el.id="item-"+it.id;
+  const key="nona-status-"+it.id;
+  const saved=localStorage.getItem(key)||"";
+  el.innerHTML =
+    '<div class="meta"><span class="badge">'+it.date+' · '+it.day+'</span>'+
+    '<span class="badge type">'+it.type+'</span>'+
+    '<span class="badge">'+it.dur+'</span>'+
+    '<span class="badge ready">מוכן</span></div>'+
+    '<h2>'+it.title+'</h2>'+
+    '<div class="sec"><h3>מה רואים</h3><ul>'+it.see.map(s=>'<li>'+s+'</li>').join("")+'</ul></div>'+
+    (it.sticker?'<div class="sec"><h3>סטיקר</h3><p>'+it.sticker+'</p></div>':"")+
+    '<div class="sec"><h3>מקור</h3><p>'+it.src+'</p></div>'+
+    '<div class="sec"><h3>'+it.copyLabel+'</h3><div class="copybox">'+it.copy+'</div></div>'+
+    '<div class="row"><button class="copybtn">העתקה</button>'+
+    '<button class="ok'+(saved==="ok"?" on":"")+'">מאושר</button>'+
+    '<button class="change'+(saved==="change"?" on":"")+'">צריך שינוי</button></div>';
+  el.querySelector(".copybtn").onclick=()=>{navigator.clipboard.writeText(it.copy);};
+  const ok=el.querySelector(".ok"), ch=el.querySelector(".change");
+  ok.onclick=()=>{localStorage.setItem(key,"ok"); ok.classList.add("on"); ch.classList.remove("on");};
+  ch.onclick=()=>{localStorage.setItem(key,"change"); ch.classList.add("on"); ok.classList.remove("on");};
+  return el;
+}
+const main=document.getElementById("cards");
+items.forEach(it=>main.appendChild(card(it)));
+const h=document.createElement("h2"); h.className="section";
+h.textContent="הרילסים הבאים בתור";
+main.appendChild(h);
+const p=document.createElement("p");
+p.textContent="שני רילסים מוכנים שנשארו, באותו קצב של עשרה ימים, אחרי סוף החודש.";
+main.appendChild(p);
+queue.forEach(it=>main.appendChild(card(it)));
+</script>
+</body>
+</html>
